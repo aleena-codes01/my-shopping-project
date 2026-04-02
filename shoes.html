@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoes Store - Amazon Style</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Arial', sans-serif; }
+
+        .page-wrapper {
+            display: grid;
+            grid-template-columns: 240px 1fr; /* Thoda wide sidebar for text */
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* --- Sidebar Styling (Fixed for Image Match) --- */
+        .sidebar { 
+            border-right: 1px solid #ddd; 
+            padding-right: 15px; 
+        }
+        
+        .sidebar h3 { font-size: 14px; margin-bottom: 10px; color: #0F1111; }
+        
+        .filter-tag { 
+            display: inline-flex; 
+            align-items: center; 
+            border: 1px solid #adb1b8; 
+            padding: 2px 8px; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 5px;
+        }
+        
+        .filter-tag span { margin-left: 8px; cursor: pointer; color: #555; }
+
+        .clear-link { 
+            font-size: 12px; 
+            color: #007185; 
+            text-decoration: none; 
+            display: block; 
+            margin: 5px 0 15px 0; 
+        }
+        .clear-link:hover { text-decoration: underline; color: #C45500; }
+
+        .filter-group h4 { font-size: 14px; margin: 15px 0 8px; color: #0F1111; }
+        
+        .filter-group ul { list-style: none; }
+        
+        /* Radio aur Checkbox ko alignment mein lane ke liye */
+        .filter-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #0F1111;
+        }
+
+        .filter-item input {
+            margin-right: 8px; /* Box aur text ke darmiyan gap */
+            cursor: pointer;
+            width: 13px;
+            height: 13px;
+        }
+
+        /* --- Product Grid Styling --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .card { border: 1px solid #eee; padding: 10px; display: flex; flex-direction: column; }
+        .img-container { position: relative; background: #f8f8f8; text-align: center; height: 160px; display: flex; align-items: center; justify-content: center; }
+        .img-container img { max-width: 90%; max-height: 90%; object-fit: contain; }
+        .add-btn { position: absolute; bottom: 5px; right: 5px; background: #FFD814; border: none; border-radius: 50%; width: 25px; height: 25px; font-weight: bold; cursor: pointer; }
+        .badge { background: #CC0C39; color: white; font-size: 11px; padding: 3px 6px; margin-top: 8px; width: fit-content; }
+        .badge span { background: white; color: #CC0C39; margin-left: 4px; font-weight: bold; padding: 0 2px; }
+        .price-row { margin: 5px 0; }
+        .price { font-size: 20px; font-weight: bold; }
+        .price sup { font-size: 12px; }
+        .old-price { font-size: 11px; color: #555; text-decoration: line-through; margin-left: 5px; }
+        .title { font-size: 13px; color: #0F1111; margin-bottom: 5px; height: 36px; overflow: hidden; }
+        .colors { display: flex; align-items: center; gap: 4px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #ccc; }
+        .more { font-size: 11px; color: #007185; }
+        /* Product Description Section */
+.product-description-banner {
+    margin-top: 40px;
+    padding: 20px;
+    border-top: 1px solid #eee;
+    width: 100%;
+}
+
+.description-header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #0F1111;
+}
+
+.banner-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Brand Logo Text in corner */
+.brand-logo-text {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    z-index: 2;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Text on top of Image */
+.banner-content {
+    position: absolute;
+    bottom: 40px;
+    left: 30px;
+    color: #3b2416; /* Dark brown color from the image */
+}
+
+.banner-content h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.banner-content p {
+    font-size: 20px;
+    font-weight: 500;
+}
+/* Reviews Container */
+.reviews-section {
+    margin: 30px 20px;
+    font-family: Arial, sans-serif;
+}
+
+/* Upar wali Tabs */
+.review-tabs {
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    gap: 25px;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    font-size: 14px;
+    color: #565959;
+    cursor: pointer;
+}
+
+.tab.active {
+    color: #007185;
+    font-weight: bold;
+    border-bottom: 2px solid #e77600; /* Orange line like Amazon */
+}
+
+/* Table Design */
+.review-table {
+    width: 100%;
+    border-collapse: collapse; /* Lines khatam karne ke liye */
+    font-size: 14px;
+}
+
+.review-table th {
+    text-align: left;
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee;
+    width: 20%;
+}
+
+.review-table td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee;
+    color: #0F1111;
+}
+
+.star-rating {
+    color: #ffa41c; /* Amazon's orange stars */
+}
+
+/* Details List */
+.details-section {
+    margin: 20px;
+    line-height: 1.8;
+}
+
+.details-section h3 {
+    margin-bottom: 10px;
+}
+
+.details-section p {
+    font-size: 14px;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .banner-content h1 { font-size: 24px; }
+    .banner-content p { font-size: 14px; }
+}
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <aside class="sidebar">
+        <h3>Filtered by</h3>
+        <div class="filter-tag">Shoes <span>&times;</span></div>
+        <h5 style="color: blue;">Clear Filters</h5>
+
+        <div class="filter-group">
+            <h4>Department</h4>
+            <ul>
+                <li><label class="filter-item"><input type="radio" name="dept" checked> All</label></li>
+                <li><label class="filter-item"><input type="radio" name="dept"> Athletic</label></li>
+                <li><label class="filter-item"><input type="radio" name="dept"> Boots</label></li>
+                <li><label class="filter-item"><input type="radio" name="dept"> Fashion Sneakers</label></li>
+            </ul>
+        </div>
+
+        <div class="filter-group">
+            <h4>Brands</h4>
+            <label class="filter-item"><input type="checkbox"> Project Cloud</label>
+            <label class="filter-item"><input type="checkbox"> KuaiLu</label>
+            <label class="filter-item"><input type="checkbox"> Ankis</label>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="product-grid">
+            <div class="card">
+                <div class="img-container">
+                    <img src="image/shoes1.jpg" alt="Shoe">
+                    <button class="add-btn">+</button>
+                </div>
+                <div class="badge">25% off <span>Limited time deal</span></div>
+                <div class="price-row"><span class="price"><sup>$</sup>44<sup>90</sup></span> <span class="old-price">$59.90</span></div>
+                <p class="title">Project Cloud Leather shoes...</p>
+                <div class="colors"><span class="dot" style="background:#000"></span><span class="dot" style="background:#8b4513"></span><span class="more">+6</span></div>
+            </div>
+            <div class="card"><div class="img-container"><img src="image/footwear1.jpg"><button class="add-btn">+</button></div><div class="badge">30% off <span>Deal</span></div><div class="price-row"><span class="price"><sup>$</sup>13<sup>98</sup></span></div><p class="title">KuaiLu Flip Flops...</p><div class="colors"><span class="dot" style="background:#f5f5dc"></span><span class="more">+24</span></div></div>
+             <div class="card"><div class="img-container"><img src="image/footwear2.jpg"><button class="add-btn">+</button></div><div class="badge">20% off <span>Deal</span></div><div class="price-row"><span class="price"><sup>$</sup>39<sup>90</sup></span></div><p class="title">Project Cloud...</p><div class="colors"><span class="dot" style="background:#d2b48c"></span><span class="more">+12</span></div></div>
+             <div class="card"><div class="img-container"><img src="image/footwear3.jpg"><button class="add-btn">+</button></div><div class="badge">33% off <span>Deal</span></div><div class="price-row"><span class="price"><sup>$</sup>26<sup>99</sup></span></div><p class="title">Ankis Heels...</p><div class="colors"><span class="dot" style="background:#000"></span><span class="more">+17</span></div></div>
+             <div class="card"><div class="img-container"><img src="image/footwear4.jpg"><button class="add-btn">+</button></div><div class="badge">10% off <span>Deal</span></div><div class="price-row"><span class="price"><sup>$</sup>44<sup>91</sup></span></div><p class="title">Project Cloud...</p><div class="colors"><span class="dot" style="background:#8b4513"></span><span class="more">+18</span></div></div>
+            
+            </div>
+            <div class="product-grid">
+            <div class="card">
+                <div class="img-container">
+                    <img src="image/shoes2.jpg" alt="Shoe">
+                    <button class="add-btn">+</button>
+                </div>
+                <div class="badge">25% off <span>Limited time deal</span></div>
+                <div class="price-row"><span class="price"><sup>$</sup>44<sup>90</sup></span> <span class="old-price">$59.90</span></div>
+                <p class="title">Project Cloud Leather Sandals...</p>
+                <div class="colors"><span class="dot" style="background:#000"></span><span class="dot" style="background:#8b4513"></span><span class="more">+6</span></div>
+            </div>
+            <div class="card"><div class="img-container"><img src="image/shoes3.jpg"><button class="add-btn">+</button></div><div class="badge">30% off <span>Deal</span></div><div class="price-row"><span class="price"><sup>$</sup>13<sup>98</sup></span></div><p class="title">KuaiLu Flip Flops...</p><div class="colors"><span class="dot" style="background:#f5f5dc"></span><span class="more">+24</span></div></div>
+             <div class="card"><div class="img-container"><img src="image/footwear4.jpg"><button class="add-btn">+</button></div><div class="badge">20% off <span>Deal</span></div><div class="price-row"><span class="price"><sup>$</sup>39<sup>90</sup></span></div><p class="title">Project Cloud...</p><div class="colors"><span class="dot" style="background:#d2b48c"></span><span class="more">+12</span></div></div>
+             <div class="card"><div class="img-container"><img src="image/footwear5.jpg"><button class="add-btn">+</button></div><div class="badge">33% off <span>Deal</span></div><div class="price-row"><span class="price"><sup>$</sup>26<sup>99</sup></span></div><p class="title">Ankis Heels...</p><div class="colors"><span class="dot" style="background:#000"></span><span class="more">+17</span></div></div>
+             <div class="card"><div class="img-container"><img src="image/footwear6.jpg"><button class="add-btn">+</button></div><div class="badge">10% off <span>Deal</span></div><div class="price-row"><span class="price"><sup>$</sup>44<sup>91</sup></span></div><p class="title">Project Cloud...</p><div class="colors"><span class="dot" style="background:#8b4513"></span><span class="more">+18</span></div></div>
+            
+            </div>
+    </main>
+</div>
+<section class="product-description-banner">
+    <div class="description-header">Product description</div>
+    
+    <div class="banner-container">
+        
+        
+        <img src="image/vicki-banner.jpg" alt="Wedge Sandals Banner" class="banner-img">
+        
+        <div class="banner-content">
+            <h1>WEDGE SANDALS FOR WOMEN</h1>
+            <p>Platform Wedge Sandals Designed for All-Day Wear</p>
+        </div>
+    </div>
+</section>
+<div class="reviews-section">
+    <div class="review-tabs">
+        <span class="tab">Top</span>
+        <span class="tab">About this item</span>
+        <span class="tab active">From the Brand</span>
+        <span class="tab">Reviews</span>
+    </div>
+
+    <table class="review-table">
+        <tr>
+            <th>Customer Reviews</th>
+            <td class="star-rating">★★★★☆ 8,076</td>
+            <td class="star-rating">★★★★☆ 8,076</td>
+            <td class="star-rating">★★★☆☆ 9</td>
+            <td class="star-rating">★★★★☆ 8,076</td>
+        </tr>
+        <tr>
+            <th>Price</th>
+            <td>$46.59</td>
+            <td>$41.93</td>
+            <td>—</td>
+            <td>$39.98</td>
+        </tr>
+        <tr>
+            <th>Heel Type</th>
+            <td>wedge heels</td>
+            <td>wedge heels</td>
+            <td>wedge heels</td>
+            <td>wedge heels</td>
+        </tr>
+        <tr>
+            <th>Other Color</th>
+            <td>Khaki</td>
+            <td>Black</td>
+            <td>Apricot</td>
+            <td>White</td>
+        </tr>
+    </table>
+</div>
+
+<div class="details-section">
+    <h3>Product details</h3>
+    <p><strong>Department :</strong> womens</p>
+    <p><strong>Date First Available :</strong> June 13, 2020</p>
+    <p><strong>ASIN :</strong> B08B4TNTQN</p>
+    <p><strong>Best Sellers Rank :</strong> #4,373 in Clothing</p>
+</div>
+
+
+</body>
+</html>
