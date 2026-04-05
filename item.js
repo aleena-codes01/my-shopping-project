@@ -1,4 +1,12 @@
 
+  //slider item page
+//   left/right arrow click par horizontal scroll.
+
+  function sideScroll(elementId, distance) {
+    var container = document.getElementById(elementId);
+    container.scrollLeft += distance;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const mainImg = document.getElementById('mainImg');
     const colorText = document.getElementById('colorNameText');
@@ -125,9 +133,4 @@ function playLocalVideo(videoPath, element) {
         element.className = 'video-card active';
     }
 
-    //slider item page
-
-  function sideScroll(elementId, distance) {
-    var container = document.getElementById(elementId);
-    container.scrollLeft += distance;
-}
+  

@@ -76,16 +76,24 @@
         .card { border: 1px solid #eee; padding: 10px; display: flex; flex-direction: column; }
         .img-container { position: relative; background: #f8f8f8; text-align: center; height: 160px; display: flex; align-items: center; justify-content: center; }
         .img-container img { max-width: 90%; max-height: 90%; object-fit: contain; }
-        .add-btn { position: absolute; bottom: 5px; right: 5px; background: #FFD814; border: none; border-radius: 50%; width: 25px; height: 25px; font-weight: bold; cursor: pointer; }
-        .badge { background: #CC0C39; color: white; font-size: 11px; padding: 3px 6px; margin-top: 8px; width: fit-content; }
-        .badge span { background: white; color: #CC0C39; margin-left: 4px; font-weight: bold; padding: 0 2px; }
+        .add-btn { position: absolute; bottom: 5px; right: 5px;
+             background: #FFD814; border: none; border-radius: 50%; width: 25px; height: 25px; font-weight: bold; cursor: pointer; }
+        .badge { background: #CC0C39; color: white; 
+            font-size: 11px; padding: 3px 6px; margin-top: 8px; width: fit-content; }
+        .badge span { background: white; color: #CC0C39; 
+            margin-left: 4px; font-weight: bold; padding: 0 2px; }
         .price-row { margin: 5px 0; }
         .price { font-size: 20px; font-weight: bold; }
         .price sup { font-size: 12px; }
-        .old-price { font-size: 11px; color: #555; text-decoration: line-through; margin-left: 5px; }
+        .old-price { font-size: 11px; color: #555;
+             text-decoration: line-through; margin-left: 5px; }
+
         .title { font-size: 13px; color: #0F1111; margin-bottom: 5px; height: 36px; overflow: hidden; }
+
         .colors { display: flex; align-items: center; gap: 4px; }
+
         .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #ccc; }
+
         .more { font-size: 11px; color: #007185; }
         /* Product Description Section */
 .product-description-banner {
@@ -139,7 +147,7 @@
     font-size: 42px;
     font-weight: 800;
     margin-bottom: 5px;
-    letter-spacing: 1px;
+    
 }
 
 .banner-content p {
@@ -211,17 +219,65 @@
     font-size: 14px;
 }
 
-/* Responsive adjustment */
+
+
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}
+
+
 @media (max-width: 768px) {
+    .page-wrapper {
+        grid-template-columns: 1fr; 
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 20px;
+        padding-right: 0;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
     .banner-content h1 { font-size: 24px; }
     .banner-content p { font-size: 14px; }
+    .banner-content { bottom: 20px; left: 15px; }
+    
+  
+    .reviews-section {
+        overflow-x: auto;
+    }
+    .review-table {
+        min-width: 600px; 
+    }
+}
+
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    .card {
+        padding: 15px;
+    }
+
+    .img-container {
+        height: 200px;
+    }
 }
     </style>
 </head>
 <body>
 
 <div class="page-wrapper">
-    <aside class="sidebar">
+    <div class="sidebar">
         <h3>Filtered by</h3>
         <div class="filter-tag">Shoes <span>&times;</span></div>
         <h5 style="color: blue;">Clear Filters</h5>
@@ -242,7 +298,7 @@
             <label class="filter-item"><input type="checkbox"> KuaiLu</label>
             <label class="filter-item"><input type="checkbox"> Ankis</label>
         </div>
-    </aside>
+    </div>
 
     <main class="main-content">
         <div class="product-grid">
@@ -254,7 +310,12 @@
                 <div class="badge">25% off <span>Limited time deal</span></div>
                 <div class="price-row"><span class="price"><sup>$</sup>44<sup>90</sup></span> <span class="old-price">$59.90</span></div>
                 <p class="title">Project Cloud Leather shoes...</p>
-                <div class="colors"><span class="dot" style="background:#000"></span><span class="dot" style="background:#8b4513"></span><span class="more">+6</span></div>
+                <div class="colors">
+                    <span class="dot" style="background:#000"></span>
+                    <span class="dot" style="background:#8b4513">
+
+                    </span><span class="more">+6</span>
+                </div>
             </div>
             <div class="card"><div class="img-container"><img src="image/footwear1.jpg"><button class="add-btn">+</button></div><div class="badge">30% off <span>Deal</span></div><div class="price-row"><span class="price"><sup>$</sup>13<sup>98</sup></span></div><p class="title">KuaiLu Flip Flops...</p><div class="colors"><span class="dot" style="background:#f5f5dc"></span><span class="more">+24</span></div></div>
              <div class="card"><div class="img-container"><img src="image/footwear2.jpg"><button class="add-btn">+</button></div><div class="badge">20% off <span>Deal</span></div><div class="price-row"><span class="price"><sup>$</sup>39<sup>90</sup></span></div><p class="title">Project Cloud...</p><div class="colors"><span class="dot" style="background:#d2b48c"></span><span class="more">+12</span></div></div>
@@ -281,7 +342,7 @@
             </div>
     </main>
 </div>
-<section class="product-description-banner">
+<div class="product-description-banner">
     <div class="description-header">Product description</div>
     
     <div class="banner-container">
@@ -294,7 +355,7 @@
             <p>Platform Wedge Sandals Designed for All-Day Wear</p>
         </div>
     </div>
-</section>
+</div>
 <div class="reviews-section">
     <div class="review-tabs">
         <span class="tab">Top</span>

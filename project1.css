@@ -535,54 +535,67 @@ height:8px !important;
     .item img { height: 90px; }
 }
 
+
+
 @media (max-width: 575px) {
-    .main {
-        gap: 15px;
-        width: 92%;
+    .am-navbar {
+        flex-wrap: wrap; 
+        padding: 8px 15px;
+        justify-content: space-between; 
+    }
+
+    .am-logo {
+        font-size: 18px;
+        order: 1;
+    }
+
+  
+    .am-search {
+        order: 3;
+        width: 100% !important;
+        margin-top: 8px;
+    }
+
+    .am-search select {
+        display: none; 
+    }
+
+    .am-search input {
+        border-radius: 4px 0 0 4px;
+        height: 35px;
     }
     
-    .box {
-        flex-basis: 100%;
-        flex-grow: 1;
-        flex-shrink: 1;
-        min-width: auto;
-        padding: 12px;
+    .am-search button {
+        height: 35px;
+        padding: 0 12px;
     }
 
-    .iq-main-design {
-        margin-top: 0; 
-        padding: 10px;
-        position: relative;
-        z-index: 1;
+   
+    .am-account, .am-item {
+        order: 2;
+        font-size: 13px;
+        padding: 2px;
     }
 
-    .iq-card-box {
-        height: auto; 
-        margin-bottom: 15px;
-        padding: 15px;
+    .am-location, .am-language {
+        display: none;
     }
-    
-    .box h3 { font-size: 15px; margin-bottom: 12px; }
-    .item img { height: 100px; }
-    .item p { font-size: 12px; }
-    
-    /* Mobile Navbar adjustments */
-    .am-navbar { flex-direction: column; gap: 10px; }
-    .am-search { width: 100% !important; }
-    .am-location, .am-language { display: none; }
-}
 
-/* --- 4. SLIDER GRID FIX (row-cols-7) --- */
-.row-cols-7 {
-    display: flex !important;
-    flex-wrap: wrap; 
-    gap: 10px;
-    justify-content: center;
-}
+   
+    .am-menu-bar {
+        display: flex;
+        overflow-x: auto; /* Scrollable menu */
+        white-space: nowrap;
+        padding: 5px 10px;
+        scrollbar-width: none; /* Firefox scrollbar hide */
+    }
 
-.row-cols-7 > * {
-    flex-basis: 150px; 
-    flex-grow: 1;
-    flex-shrink: 1;
-    max-width: 200px;
+    .am-menu-bar::-webkit-scrollbar {
+        display: none; /* Chrome scrollbar hide */
+    }
+
+    .am-menu {
+        font-size: 12px;
+        margin-right: 10px;
+    }
 }

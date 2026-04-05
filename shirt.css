@@ -59,7 +59,7 @@ body {
 }
 
 .main-image {
-    flex: 1;
+    flex: 1;    
     text-align: center;
     background-color: white;
 }
@@ -630,7 +630,7 @@ hr {
     margin: 0 0 4px 0; 
     color: #111; 
     font-weight: 600;
-    line-height: 1.2;
+    /* line-height: 1.2; */
 }
 
 .video-card span { 
