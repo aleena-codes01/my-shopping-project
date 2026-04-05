@@ -220,7 +220,7 @@ height:8px !important;
         .card {
             border: none;
             cursor: pointer;
-            text-align: left !important; /* Amazon style left align */
+            text-align: left !important; /* MyStoreon style left align */
             height: 100%;
         }
         

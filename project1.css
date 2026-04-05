@@ -301,8 +301,8 @@ height:8px !important;
         font-family: Arial, sans-serif;
     }
 
-    /* --- Amazon Slider Container --- */
-#amazonSlider {
+    /* --- MyStoreon Slider Container --- */
+#MyStoreonSlider {
     background-color: white;
     position: relative;
     
@@ -374,8 +374,8 @@ height:8px !important;
 }
 
 /* Display navigation arrows on slider hover */
-#amazonSlider:hover .carousel-control-prev,
-#amazonSlider:hover .carousel-control-next {
+#MyStoreonSlider:hover .carousel-control-prev,
+#MyStoreonSlider:hover .carousel-control-next {
     opacity: 1 !important;
 }
 
